@@ -219,7 +219,7 @@ p { margin: 0 0 1em; }
   font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.1; white-space: nowrap; /* each line stays on one line */
 }
 .promise__list li::before { content: "★"; color: var(--red); font-size: .55em; flex: none; transform: translateY(-.12em); }
-.promise__list li.reveal { transform: translateX(40px); }
+.promise__list li.reveal { transform: translateX(20px); }
 .promise__list li.reveal.is-in { transform: none; }
 .promise__list .promise__last { border-bottom: 0; }
 
@@ -403,7 +403,7 @@ p { margin: 0 0 1em; }
 .footer__stars { color: var(--red); letter-spacing: .4em; }
 
 /* ---------- Reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
 
 /* ---------- Background logo marks ----------

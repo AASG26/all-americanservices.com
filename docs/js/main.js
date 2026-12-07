@@ -21,7 +21,7 @@
 
   /* ---------- Hero plays in on load ---------- */
   document.querySelectorAll('.hero .reveal').forEach((el, i) => {
-    el.style.transitionDelay = `${150 + i * 140}ms`;
+    el.style.transitionDelay = `${100 + i * 90}ms`;
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
   });
 
@@ -34,12 +34,13 @@
         const el = entry.target;
         // Stagger siblings that enter together (a parent can set its own beat with data-stagger, in ms)
         const siblings = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-        const step = Number(el.parentElement.dataset.stagger) || 90;
-        el.style.transitionDelay = `${Math.min(siblings.indexOf(el), 6) * step}ms`;
+        const step = Number(el.parentElement.dataset.stagger) || 50;
+        el.style.transitionDelay = `${Math.min(siblings.indexOf(el), 4) * step}ms`;
         el.classList.add('is-in');
         io.unobserve(el);
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      // Fire slightly before an element scrolls into view, so nothing sits blank on screen
+    }, { threshold: 0, rootMargin: '0px 0px 8% 0px' });
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-in'));
