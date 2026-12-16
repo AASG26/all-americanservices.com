@@ -171,6 +171,8 @@ p { margin: 0 0 1em; }
 .hero__title .line { display: block; }
 .hero__lede { max-width: 600px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: rgba(255,255,255,.9); margin-bottom: 36px; }
 .hero__ctas { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 14px; } /* both buttons as wide as the wider one */
+/* Every top-banner button on every page (home, Careers, Team) is the same width */
+.hero__ctas .btn { width: 18.5em; justify-content: center; }
 .hero__scroll {
   position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 10px;
